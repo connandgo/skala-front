@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 여행 앨범</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo"><a href="index.html">jisu</a></div>
+        <nav class="pill-nav">
+            <a href="index.html">🏠 홈</a>
+            <a href="myProfile.html">🙋 소개</a>
+            <a href="index.html#tool">🎮 기능</a>
+        </nav>
+        <div class="topbar-right">
+            <a class="contact-link" href="mailto:jisu@example.com">Contact</a>
+            <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+    <h1>🌍 나의 여행 앨범 🎵</h1>
+
+    <audio controls>
+        <source src="media/bgm.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <hr>
+
+    
+    
+        <h2><img class="flag" src="https://flagcdn.com/32x24/sg.png" alt="SG"> 싱가포르 (Singapore)</h2>
+
+        <p class="trip-intro">✈️ 1월에 열린 AAAI 학회에 참석하게 되어 싱가폴에 방문했었습니다.학회에서 많이 배우고 관광지도 즐기고 행복한 여행이었습니다.</p>
+
+        <div class="trip-grid">
+
+        <figure class="trip-card">
+            <img src="media/singapore_1.jpeg" alt="싱가포르 1" width="400">
+            <figcaption>AAAI 학회 로비에서 찍은 기념 사진</figcaption>
+        </figure>
+
+        <figure class="trip-card">
+            <img src="media/singapore_2.jpeg" alt="싱가포르 2" width="400">
+            <figcaption>엄청 웅장하고 멋있었던 마리나 베이 샌즈</figcaption>
+        </figure>
+
+        <figure class="trip-card">
+            <video width="400" controls>
+                <source src="media/singapore_3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <figcaption>가든 더 베이 공연</figcaption>
+        </figure>
+            </div>
+    
+
+
+    
+        <h2><img class="flag" src="https://flagcdn.com/32x24/vn.png" alt="VN"> 베트남 (Vietnam)</h2>
+
+        <p class="trip-intro">✈️ 오로지 휴양만을 위해 베트남 여행을 5월에 다녀왔습니다! 물가도 싸고 음식도 맛있어서 하루종일 먹었습니다.</p>
+
+        <div class="trip-grid">
+
+        <figure class="trip-card">
+            <img src="media/vietnam_1.jpeg" alt="베트남 1" width="400">
+            <figcaption>리조트 안의 해먹에서 누워서 찍은 사진. 나른하고 너무 좋았습니다.</figcaption>
+        </figure>
+
+        <figure class="trip-card">
+            <img src="media/vietnam_2.jpeg" alt="베트남 2" width="400">
+            <figcaption>마찬가지로 리조트에서 찍은 사진. 리조트 내부가 너무 예뻤어요</figcaption>
+        </figure>
+            </div>
+    
+
+
+    
+        <h2><img class="flag" src="https://flagcdn.com/32x24/hk.png" alt="HK"><img class="flag" src="https://flagcdn.com/32x24/mo.png" alt="MO"> 홍콩 / 마카오 (Hong Kong / Macau)</h2>
+
+        <p class="trip-intro">✈️ 6월에 홍콩에서 열린 PAKDD 학회에 참석하였습니다! 마카오까지 2박 3일로 짧지만 알차게 즐겼습니다.</p>
+
+        <div class="trip-grid">
+
+        <figure class="trip-card">
+            <img src="media/hongkong_1.jpeg" alt="홍콩 1" width="400">
+            <figcaption>빅토리아 피크에서 내려다본 홍콩 스카이라인.. 여태까지 본 야경 중 최고!</figcaption>
+        </figure>
+
+        <!-- 영상은 마지막 (마카오) -->
+        <figure class="trip-card">
+            <video width="400" controls>
+                <source src="media/macau_1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <figcaption>마카오 윈 분수쇼</figcaption>
+        </figure>
+            </div>
+    
+
+    </div>
+    <script src="../js/cards.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>

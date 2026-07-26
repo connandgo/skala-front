@@ -1,0 +1,254 @@
+/* =========================================================
+   SKALA-FRONT  style.css  (서브 페이지 공용) · v2
+   메인(벤토)과 통일: 따뜻한 배경 · Fraunces 세리프 · 둥근 카드
+   · 알약 네비 · 다크모드(body.dark) · 반응형
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap');
+
+/* ---- 색 변수 (라이트) ---- */
+:root {
+    --bg1:#f5f0ea; --bg2:#efe7dc;
+    --card:#ffffff; --panel:#fdfaf3;
+    --text:#1c1a17; --muted:#7a756d;
+    --border:rgba(0,0,0,0.06);
+    --shadow:0 2px 4px rgba(0,0,0,0.03), 0 10px 28px rgba(0,0,0,0.07);
+    --pill-bg:rgba(0,0,0,0.05); --tile:rgba(0,0,0,0.06);
+    --accent:#e8b17a; --accent-hover:#dda05f;
+    --grad:linear-gradient(95deg,#ff5da2,#ff9d4d);
+    --cal-chip:rgba(0,0,0,0.07); --cal-weekend:rgba(0,0,0,0.035);
+    --mark:#ffe6a0;
+}
+/* ---- 다크모드 ---- */
+body.dark {
+    --bg1:#141416; --bg2:#0a0a0b;
+    --card:#1b1b1f; --panel:#232228;
+    --text:#ededed; --muted:#96938c;
+    --border:rgba(255,255,255,0.08);
+    --shadow:0 2px 6px rgba(0,0,0,0.3), 0 12px 30px rgba(0,0,0,0.5);
+    --pill-bg:rgba(255,255,255,0.08); --tile:rgba(255,255,255,0.09);
+    --accent:#c98f5c; --accent-hover:#b97e4b;
+    --cal-chip:rgba(255,255,255,0.13); --cal-weekend:rgba(255,255,255,0.045);
+    --mark:#b89440;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 26px 20px 56px;
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: radial-gradient(130% 90% at 12% -8%, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+    min-height: 100vh;
+    transition: color .4s ease;
+}
+
+/* ===== 콘텐츠 컨테이너 (투명 래퍼) + 카드 섹션 ===== */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    animation: fadeIn .6s ease;
+}
+/* cards.js 가 섹션마다 감싸는 실제 패널 */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px 28px;
+    margin: 0 0 18px;
+    box-shadow: var(--shadow);
+}
+.card > h2:first-child, .card > h3:first-child { margin-top: 0; }
+/* 히어로 제목 (카드 밖) */
+.container > h1 { margin: 6px 0 22px; }
+
+/* ===== 상단바 (홈과 동일: 로고 + 알약 네비 + Contact + 테마) ===== */
+.topbar {
+    max-width: 960px;
+    margin: 0 auto 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn .6s ease;
+}
+.logo { justify-self: start; font-family: 'Jua', sans-serif; font-size: 30px; }
+.logo a { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
+.pill-nav {
+    justify-self: center;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 3px;
+    background: var(--pill-bg); padding: 5px; border-radius: 999px;
+}
+.pill-nav a {
+    padding: 8px 15px; border-radius: 999px;
+    color: var(--text); text-decoration: none; font-weight: 500; font-size: 14px;
+    transition: background .25s, color .25s;
+}
+.pill-nav a:hover { background: var(--accent); color: #fff; text-decoration: none; }
+.topbar-right { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.contact-link { font: 500 14px 'Noto Sans KR', sans-serif; color: var(--text); text-decoration: none; opacity: .85; }
+.contact-link:hover { opacity: 1; text-decoration: underline; }
+.theme-toggle {
+    border: none; background: var(--card); box-shadow: var(--shadow);
+    width: 44px; height: 44px; border-radius: 999px; font-size: 18px; cursor: pointer;
+    transition: transform .3s;
+}
+.theme-toggle:hover { transform: rotate(35deg) scale(1.05); }
+
+@media (max-width: 786px) {
+    .topbar { grid-template-columns: auto 1fr; row-gap: 10px; }
+    .pill-nav { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ===== 제목 (Fraunces 세리프) ===== */
+h1 {
+    font-family: 'Fraunces','Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 32px;
+    text-align: center;
+    letter-spacing: -.5px;
+    margin: 10px 0 6px;
+}
+h2 {
+    font-family: 'Fraunces','Noto Serif KR', serif;
+    font-weight: 600;
+    font-size: 23px;
+    margin: 22px 0 8px;
+}
+h3 {
+    font-family: 'Fraunces','Noto Serif KR', serif;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* 링크 / 구분선 / 형광펜 */
+a { color: var(--accent-hover); text-decoration: none; }
+a:hover { text-decoration: underline; }
+hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3px; }
+
+/* 목록 여백 */
+ul, ol, dl { line-height: 1.9; }
+dt { font-weight: 700; margin-top: 8px; }
+dd { margin: 2px 0 0 16px; color: var(--muted); }
+
+/* 프로필 사진 + 정보 */
+.profile-head { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.profile-photo { width: 180px; height: 180px; border-radius: 22px; object-fit: cover; box-shadow: var(--shadow); flex-shrink: 0; }
+.profile-head ul { margin: 0; }
+
+/* ===== 표 / 강의 달력 ===== */
+table { border-collapse: collapse; margin: 12px 0; }
+th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    vertical-align: top;
+}
+th { background: var(--tile); color: var(--text); }
+
+.cal-date {
+    display: block; width: fit-content; font-weight: bold;
+    background: var(--cal-chip); border-radius: 6px; padding: 1px 7px; margin-bottom: 4px;
+}
+.cal-subj { text-align: center; }
+.cal-table { table-layout: fixed; width: 100%; min-width: 640px; }
+.cal-table td { height: 84px; }
+h3[id^="m2026-"] { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 28px; }
+
+/* 토/일 배경 */
+.cal-table td:first-child, .cal-table td:last-child { background: var(--cal-weekend); }
+/* 특수일 (라이트/다크 모두 보이게 살짝 진하게) */
+.cal-table td.holiday { background: rgba(255, 80, 80, 0.14); }
+.cal-table td.job     { background: rgba(255, 160, 50, 0.16); }
+.cal-table td.special { background: rgba(150, 90, 255, 0.14); }
+.cal-table td.present { background: rgba(70, 150, 255, 0.15); }
+
+.table-wrap { overflow-x: auto; }
+
+/* ===== 여행(myTrip) 카드 ===== */
+.trip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.trip-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+    transition: transform .25s, box-shadow .25s;
+}
+.trip-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.trip-card img, .trip-card video {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px;
+}
+.trip-card figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+.trip-intro { text-align: center; color: var(--muted); }
+
+/* details 국가 헤더 */
+summary { cursor: pointer; }
+summary h2 { display: inline-block; }
+
+/* ===== 회원가입 폼 ===== */
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 18px 0;
+    background: var(--panel);
+}
+legend { font-family: 'Fraunces','Noto Serif KR', serif; font-weight: 600; font-size: 17px; padding: 0 10px; }
+input[type="text"], input[type="password"], input[type="date"], select, textarea {
+    padding: 10px 12px; font-size: 15px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg1); color: var(--text);
+    margin-top: 4px;
+}
+textarea { width: 100%; box-sizing: border-box; }
+input[type="submit"], input[type="reset"] {
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 15px;
+    padding: 11px 24px; border: none; border-radius: 12px; cursor: pointer;
+    margin-top: 8px; transition: background .25s, transform .15s;
+}
+input[type="submit"] { background: var(--accent); color: #fff; }
+input[type="submit"]:hover { background: var(--accent-hover); transform: translateY(-2px); }
+input[type="reset"] { background: var(--tile); color: var(--text); }
+input[type="reset"]:hover { background: var(--pill-bg); }
+
+/* ===== 월간 달력 : 월별 페이지 넘김 ===== */
+.month-nav {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin: 10px 0 16px;
+}
+.month-nav button {
+    font: 500 14px 'Noto Sans KR', sans-serif;
+    padding: 9px 16px; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--card); color: var(--text); cursor: pointer; box-shadow: var(--shadow);
+    transition: background .2s, transform .15s;
+}
+.month-nav button:hover:not(:disabled) { background: var(--accent); color: #fff; transform: translateY(-1px); }
+.month-nav button:disabled { opacity: .4; cursor: default; }
+.month-nav .month-label {
+    font-family: 'Fraunces','Noto Serif KR', serif; font-weight: 600; font-size: 20px;
+    min-width: 130px; text-align: center;
+}
+.month-block { display: none; }
+.month-block.active { display: block; animation: fadeIn .4s ease; }
+.month-block h3 { display: none; }   /* 라벨이 상단 nav에 있으니 h3 숨김 */
+
+/* ===== 애니메이션 ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== 반응형 ===== */
+@media (max-width: 786px) {
+    .trip-grid { grid-template-columns: 1fr; }
+    .container { padding: 18px; border-radius: 20px; }
+    h1 { font-size: 26px; }
+    table { font-size: 14px; }
+    nav { gap: 2px; }
+    nav a { padding: 7px 11px; font-size: 13px; }
+}
+
+/* 여행 앨범 국기 */
+.flag { width: 24px; height: 18px; vertical-align: -3px; border-radius: 3px; margin-right: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }

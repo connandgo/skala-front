@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 소개</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo"><a href="index.html">jisu</a></div>
+        <nav class="pill-nav">
+            <a href="index.html">🏠 홈</a>
+            <a href="myProfile.html">🙋 소개</a>
+            <a href="index.html#tool">🎮 기능</a>
+        </nav>
+        <div class="topbar-right">
+            <a class="contact-link" href="mailto:connandgo@gmail.com">Contact</a>
+            <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+    <h1>나의 소개</h1>
+
+    <h2>🎓 프로필</h2>
+    <div class="profile-head">
+        <img class="profile-photo" src="media/profile.jpg" alt="이지수" onerror="this.style.display='none'">
+        <ul>
+            <li>AI 개발자를 꿈꾸는 <b>이지수</b>입니다.</li>
+            <li>숭실대학교 AI대학 소프트웨어학부 7학기 재학 · GPA 3.95 / 4.5</li>
+            <li>📧 <a href="mailto:connandgo@gmail.com">connandgo@gmail.com</a></li>
+            <li>🐙 <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+    </div>
+
+    <h2>🛠️ 기술 스택</h2>
+    <dl>
+        <dt>Language</dt>
+        <dd>Python · C / C++</dd>
+        <dt>Framework</dt>
+        <dd>Spring Boot · FastAPI</dd>
+        <dt>Tools</dt>
+        <dd>PyTorch · Git · Linux / Unix</dd>
+    </dl>
+
+    <h2>🔬 연구 경험</h2>
+    <dl>
+        <dt>숭실대학교 AI 안전성 연구센터 · 학부 연구생 (2024.12 ~ 2026.06)</dt>
+        <dd>신뢰할 수 있는 AI(Trustworthy AI) 연구 — 적대적 학습, LLM 백도어 탐지, LLM 추론 충실도 향상 등. 1년 6개월간 논문 8편 작성 (1저자 6편).</dd>
+    </dl>
+
+    <h2>💡 프로젝트</h2>
+    <dl>
+        <dt>RAG 검색 성능 향상 시스템 (2025.09 ~ 12) · Python, PyTorch</dt>
+        <dd>Contrastive Learning과 input query projection으로 오탈자·과잉정보에 강건한 검색 구현 → 검색·생성 성능 평균 5%p 향상.</dd>
+        <dt>AI 생성 이미지 탐지 웹 서비스 (2025.03 ~ 06) · Python, PyTorch, CLIP</dt>
+        <dd>CLIP 임베딩 기반 AI 생성 이미지 스타일 탐지 시스템 → 탐지 정확도 97% 달성.</dd>
+        <dt>AI 악보 생성 웹 서비스 · 캡스톤 (2025.09 ~ 현재) · Python, FastAPI</dt>
+        <dd>음원 업로드 + 스타일 선택 시 맞춤 편곡 악보를 자동 생성. 정보기술학회 2026 게재 (1저자, 우수논문상).</dd>
+        <dt>TeamPool — 팀 협업 iOS 앱 백엔드 (2025.03 ~ 06) · Spring Boot, AWS, JWT</dt>
+        <dd>Spring Boot 서버·JWT 인증·AWS 배포. 시간표 병합 회의 시각화, AI 음성 회의 요약 등 구현. ASK 2025 게재 (1저자).</dd>
+    </dl>
+
+    <h2>📄 논문 (Publications)</h2>
+    <ul>
+        <li>[WACV 2026] 적대적 패치 방어를 위한 인과적 feature 학습 (TRACE) · 2저자</li>
+        <li>[EMNLP 2026 심사중] 로짓 기반 추론 단계 LLM 백도어 탐지 (STAR) · 3저자</li>
+        <li>[WISA 심사중] 영공간 제약 기반 LLM 추론 무결성 보존 학습 · 1저자</li>
+        <li>[IEEE ACCESS 심사중] 부분 데이터 샘플링 기반 범용 적대적 패치 생성 (IPG) · 3저자</li>
+        <li>[IEEE ACCESS 심사중] 임베딩 수준 적대적 섭동 기반 AI 음성 합성 방어 (RoVo) · 4저자</li>
+        <li>국내 학회 다수 — 정보보호학회 · 정보기술학회 · ASK 2025 (1저자 포함)</li>
+    </ul>
+
+    <h2>🏆 활동 &amp; 수상</h2>
+    <ul>
+        <li>AAAI 2026 학회 참석 — 학부 해외 연수 프로그램 합격 (2026.01)</li>
+        <li>2026 한국정보기술학회 우수논문상 (은상)</li>
+        <li>2025 프로젝트 보고서 챌린지(CPC) 장려상</li>
+        <li>LG Aimers 8기 수료 · EXAONE 모델 경량화 해커톤 참여</li>
+        <li>반도체공학회 하계학술대회 발표 · 차세대 반도체 경진대회 3차 진출</li>
+    </ul>
+
+    <h2>📜 자격증</h2>
+    <ul>
+        <li>TOEIC Speaking — Intermediate High (150), 2025.09</li>
+    </ul>
+
+    <h2>🍗 좋아하는 음식</h2>
+    <ul>
+        <li>치킨</li>
+        <li>만두</li>
+        <li>오일파스타</li>
+        <li>햄버거</li>
+    </ul>
+
+    <h2>✅ 올해 할 일</h2>
+    <ol>
+        <li>SKALA 과정 수료하기</li>
+        <li>다양한 도메인 지식 학습해서 성장하기</li>
+        <li>취업 성공하기</li>
+    </ol>
+
+    <h2>💬 나를 설명하는 단어들</h2>
+    <dl>
+        <dt>열정</dt>
+        <dd>해커톤, 경진대회 등 다양한 활동들에 참여하는것을 좋아합니다!</dd>
+        <dt>도파민 중독자</dt>
+        <dd>도파민이 나오는 모든 활동을 좋아합니다!</dd>
+        <dt>야망가</dt>
+        <dd>큰 성공을 갈망합니다</dd>
+    </dl>
+    </div>
+
+    <script src="../js/cards.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>

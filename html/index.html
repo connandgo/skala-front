@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jisu · 메인 포털</title>
+    <link rel="stylesheet" href="../css/bento.css">
+</head>
+<body>
+    <!-- ===== 상단바 (좌 로고 / 중앙 네비 / 우 Contact+테마) ===== -->
+    <header class="topbar">
+        <div class="logo">jisu</div>
+        <nav class="pill-nav">
+            <button class="tab active" type="button" data-cat="all">🏠 홈</button>
+            <button class="tab" type="button" data-cat="about">🙋 소개</button>
+            <button class="tab" type="button" data-cat="tool">🎮 기능</button>
+        </nav>
+        <div class="topbar-right">
+            <a class="contact-link" href="mailto:jisu@example.com">Contact</a>
+            <button id="lockdown-btn" class="lockdown-btn" type="button" onclick="toggleLock()">🔓 위치 변경</button>
+            <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()">🌙</button>
+        </div>
+    </header>
+
+    <!-- ===== 벤토 그리드 ===== -->
+    <main class="bento">
+
+        <!-- 인트로 (hero) -->
+        <article class="bento-card card-intro w2 h2" data-cat="about">
+            <span class="gear">⚙</span>
+            <div class="avatar">👩‍💻</div>
+            <p class="intro-line">AI 개발자를 꿈꾸는 <span class="name">이지수</span>입니다.</p>
+            <p class="intro-sub">SKALA에서의 활동과 저에 대해 기록합니다.</p>
+        </article>
+
+        <!-- 소개 -->
+        <a class="bento-card w2 h2" href="myProfile.html" data-cat="about">
+            <span class="emoji">🙋</span>
+            <h2>나의 소개</h2>
+            <p>프로필 · 연구 · 프로젝트 · 논문 · 수상</p>
+            <span class="corner-arrow">↗</span>
+        </a>
+
+
+        <!-- 여행 앨범 (사진, 세로 김) -->
+        <a class="bento-card card-photo h2" href="myTrip.html" data-cat="about">
+            <div class="photo-bg" style="background-image:url('media/singapore_1.jpeg')"></div>
+            <span class="corner-arrow">↗</span>
+            <div class="photo-label">
+                <h2>여행 앨범</h2>
+                <p>싱가포르 · 베트남 · 홍콩/마카오</p>
+            </div>
+        </a>
+
+        <!-- 강의 일정 (미니 달력) -->
+        <a class="bento-card w2 h2" href="myClass.html" data-cat="about">
+            <div class="mini-cal">
+                <span></span><span></span><span class="on-b"></span><span class="on-b"></span><span class="on-m"></span><span></span><span></span>
+                <span></span><span class="on-p"></span><span class="on-b"></span><span class="on-b"></span><span class="on-m"></span><span class="on-m"></span><span></span>
+                <span></span><span class="on-m"></span><span class="on-p"></span><span class="on-b"></span><span class="on-b"></span><span></span><span></span>
+            </div>
+            <h2>나의 강의 일정</h2>
+            <p>주간 시간표 + 판교 5층 월간 달력</p>
+            <span class="corner-arrow">↗</span>
+        </a>
+
+        <!-- 성적 계산기 (막대) -->
+        <button class="bento-card h2 accent-blue" type="button" data-cat="tool" onclick="checkGrade()">
+            <div class="bars"><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:70%"></i></div>
+            <h2>성적 계산기</h2>
+        </button>
+
+        <!-- 휴일 -->
+        <a class="bento-card h2 accent-yellow" href="myHoliday.html" data-cat="about">
+            <span class="emoji">🌴</span>
+            <h2>휴일 일과</h2>
+            <span class="corner-arrow">↗</span>
+        </a>
+
+        <!-- 회원가입 (세로 김) -->
+        <a class="bento-card h2 accent-pink" href="signUp.html" data-cat="tool">
+            <span class="emoji">✍️</span>
+            <h2>회원가입</h2>
+            <p>정보를 입력하고 가입해보세요.</p>
+            <span class="corner-arrow">↗</span>
+        </a>
+
+        <!-- 업다운 게임 (세로 김) -->
+        <button class="bento-card h2" type="button" data-cat="tool" onclick="startGame()">
+            <span class="emoji">🔢</span>
+            <h2>업다운 게임</h2>
+            <p>숫자 맞히기 · 난이도/최고기록</p>
+        </button>
+
+        <!-- 내 가방 -->
+        <button class="bento-card h2 accent-mint" type="button" data-cat="tool" onclick="showMyBag()">
+            <span class="emoji">🎒</span>
+            <h2>내 가방</h2>
+        </button>
+
+        <!-- 홍콩 사진 -->
+        <a class="bento-card card-photo h2" href="myTrip.html" data-cat="about">
+            <div class="photo-bg" style="background-image:url('media/hongkong_1.jpeg')"></div>
+            <span class="corner-arrow">↗</span>
+            <div class="photo-label"><h2>홍콩 야경</h2></div>
+        </a>
+
+        <!-- 내 정보 -->
+        <article class="bento-card w2 h2" data-cat="about">
+            <span class="emoji">👤</span>
+            <h2>내 정보</h2>
+            <div class="badges"><span class="badge">SKALA 4기</span><span class="badge">판교 5층</span><span class="badge">Frontend</span></div>
+        </article>
+
+        <!-- 오늘의 한마디 -->
+        <article class="bento-card h2" data-cat="about">
+            <div class="quote-mark">“</div>
+            <p>꾸준함이 최고의 재능이다.</p>
+        </article>
+
+        <!-- 실시간 날씨 (JS 심화 과제: DOM/이벤트 + 비동기 + 모듈분리) -->
+        <article class="bento-card h2 card-weather" data-cat="tool">
+            <span class="emoji">⛅</span>
+            <h2>실시간 날씨</h2>
+            <select id="city-select">
+                <option value="">도시 선택</option>
+                <option value="37.5665,126.9780">서울</option>
+                <option value="35.1796,129.0756">부산</option>
+                <option value="33.4996,126.5312">제주</option>
+                <option value="37.4020,127.1086">판교</option>
+                <option value="1.3521,103.8198">싱가포르</option>
+                <option value="22.3193,114.1694">홍콩</option>
+            </select>
+            <div id="weather-box">도시를 선택하세요.</div>
+        </article>
+
+        <!-- 테마 토글 카드 -->
+        <button class="bento-card h2 theme-card" type="button" data-cat="tool" onclick="toggleTheme()">
+            <div class="switch"></div>
+            <h2>테마 전환</h2>
+            <p>라이트 / 다크</p>
+        </button>
+
+    </main>
+
+    <!-- ===== 게임 팝업 모달 ===== -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <p id="modal-message" class="modal-message"></p>
+            <input id="modal-input" class="modal-input" type="text">
+            <div class="modal-buttons">
+                <button id="modal-cancel" class="modal-btn modal-cancel" type="button">취소</button>
+                <button id="modal-ok" class="modal-btn" type="button">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 스크립트 ===== -->
+    <script src="../js/bento.js"></script>
+    <script src="../js/modal.js"></script>
+    <script src="../js/upDown.js"></script>
+    <script src="../js/grade.js"></script>
+    <script src="../js/bag.js"></script>
+    <!-- 실시간 날씨 (ES 모듈: realtimeInfo → weatherAPI import) -->
+    <script type="module" src="../js/realtimeInfo.js"></script>
+</body>
+</html>
